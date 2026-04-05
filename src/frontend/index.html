@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edge Case Generator</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">QC</div>
+        <div>
+          <h1>Edge Case Generator</h1>
+          <p>Генератор тест-кейсов для мобильных сценариев</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <label for="featureName">Что тестируем</label>
+        <input id="featureName" type="text" placeholder="Например: Оплата услуг" />
+
+        <label for="domain">Домен</label>
+        <select id="domain">
+          <option value="banking" selected>banking</option>
+        </select>
+
+        <label>Типы сценариев</label>
+        <div class="checkbox-grid">
+          <label><input type="checkbox" value="negative" checked /> negative</label>
+          <label><input type="checkbox" value="non_functional" checked /> non_functional</label>
+          <label><input type="checkbox" value="boundary" checked /> boundary</label>
+          <label><input type="checkbox" value="behavioral" checked /> behavioral</label>
+          <label><input type="checkbox" value="functional" /> functional</label>
+        </div>
+
+        <label for="format">Формат результата</label>
+        <select id="format">
+          <option value="test_cases" selected>test_cases</option>
+          <option value="checklist">checklist</option>
+          <option value="ideas">ideas</option>
+        </select>
+
+        <label for="maxItems">Сколько кейсов</label>
+        <input id="maxItems" type="number" min="1" max="30" value="8" />
+
+        <div class="button-row">
+          <button id="generateBtn" class="primary">Сгенерировать</button>
+          <button id="fillPaymentBtn" class="secondary">Пример: платежи</button>
+          <button id="fillTransferBtn" class="secondary">Пример: переводы</button>
+        </div>
+      </div>
+
+      <div class="panel small">
+        <div class="panel-title">Быстрые подсказки</div>
+        <ul>
+          <li>Оплата услуг</li>
+          <li>Перевод по номеру телефона</li>
+          <li>Авторизация по OTP</li>
+          <li>Создание автоплатежа</li>
+          <li>Добавление в избранное</li>
+        </ul>
+        <ul>
+          <li>История платежей</li>
+          <li>Детализация операции</li>
+          <li>Чек</li>
+          <li>Аналитика расходов</li>
+        </ul>
+        <ul>
+          <li>Поиск сервиса</li>
+          <li>Недавно искали</li>
+        </ul>
+        <ul>
+          <li>Карта: детали карты</li>
+          <li>Карта: интернет-платежи</li>
+          <li>Карта: подписки и сервисы</li>
+          <li>Карта: счет по умолчанию</li>
+          <li>Карта: изменение ПИН-кода</li>
+          <li>Карта: блокировка карты</li>
+          <li>Карта: Visa+</li>
+        </ul>
+        <ul>
+          <li>Банковский счёт</li>
+          <li>Реквизиты</li>
+          <li>Счёт по умолчанию (счёт)</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="toolbar">
+        <div>
+          <h2>Результат генерации</h2>
+          <p id="subtitle">Введи фичу и нажми «Сгенерировать»</p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="copyBtn" class="secondary">Скопировать</button>
+          <button id="downloadBtn" class="secondary">Скачать .txt</button>
+        </div>
+      </div>
+
+      <div id="status" class="status hidden"></div>
+      <div id="results" class="results empty-state">
+        <div class="empty-card">
+          <h3>Пока пусто</h3>
+          <p>Сгенерируй кейсы для платежей, переводов или авторизации.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
